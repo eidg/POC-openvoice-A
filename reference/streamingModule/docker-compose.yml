@@ -1,0 +1,47 @@
+
+services:
+  api:
+    image: nas-voice-api:latest
+    build: ./api
+    env_file: ./.env
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - REALTIME_MODEL=${REALTIME_MODEL}
+      - PORT=${PORT_API}
+      - ZMQ_FORWARDER_HOST=host.docker.internal
+      - ZMQ_FORWARDER_PORT=5555
+      - LOG_DIR=/usr/src/app/logs
+    ports:
+      - "${PORT_API}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./logs:/usr/src/app/logs
+    restart: unless-stopped
+
+  web:
+    image: nas-voice-web:latest
+    build:
+      context: ./web
+      args:
+        - VITE_WAKEWORD_AUTO_ENABLE=${VITE_WAKEWORD_AUTO_ENABLE}
+        - VITE_ENABLE_LOCAL_SR=true
+    ports:
+      - "${PORT_WEB}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  wake-word:
+    build: ./wake-word-service
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./wake-word-service/models:/app/models
+    devices:
+      - /dev/snd:/dev/snd
+    environment:
+      - PULSE_RUNTIME_PATH=/var/run/pulse
+      # MIC_DEVICE_NAME removed - using automatic device detection (USB-first, then default)
+    privileged: true
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+pyaudio==0.2.11
+numpy==1.24.3
+scipy==1.10.1
+openwakeword==0.5.1
+websockets==11.0.3
+onnxruntime==1.15.1

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Jason's Awesome Real-time Voice Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>Jason's Awesome Real-time Voice Assistant</h1>
+
+    <div class="controls">
+      <button id="start">Start Voice Session</button>
+      <label class="toggle">
+        <input id="autoVad" type="checkbox" checked />
+        <span>Automatic turn detection (server VAD)</span>
+      </label>
+      <button id="end" disabled>End Session</button>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Assistant Audio</h3>
+        <audio id="assistant" autoplay playsinline></audio>
+        <div class="note">If audio doesn't play on Safari/iOS, click Start first
+          (browsers require a user gesture).
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live Transcript (debug)</h3>
+        <div id="transcript" class="transcript"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Token Usage (estimate)</h3>
+        <div>Input (you): <strong><span id="tokensUser">0</span></strong> tokens</div>
+        <div>Output (assistant): <strong><span id="tokensAssistant">0</span></strong> tokens</div>
+        <div>Total: <strong><span id="tokensTotal">0</span></strong> tokens</div>
+        <div>Estimated cost: <strong>$<span id="costEstimate">0.0000</span></strong></div>
+        <div class="note">Pricing can be passed via URL params price_in and price_out (USD per 1K tokens), e.g. <code>?price_in=2.50&price_out=10.00</code>. Defaults to 0.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Smart Light (voice-controlled)</h3>
+        <div class="bulb-wrap">
+          <div id="bulb" class="bulb" aria-label="Light is off"></div>
+          <div id="bulbStatus" class="muted">Light is OFF</div>
+        </div>
+        <div class="note">Say "turn on the light" or "turn off the light" after starting a session. Uses local speech recognition if available.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Normal Mode (voice-controlled)</h3>
+        <div class="bulb-wrap">
+          <div id="normalMode" class="bulb" aria-label="Normal Mode is off"></div>
+          <div id="normalModeStatus" class="muted">Normal Mode is OFF</div>
+        </div>
+        <div class="note">Say "turn on Normal Mode" to enable or "Faucet Off" to disable. Uses local speech recognition if available.</div>
+      </div>
+    </div>
+
+    <div class="hint">
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
